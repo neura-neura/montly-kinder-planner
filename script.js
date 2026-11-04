@@ -234,7 +234,7 @@ Debajo de la información de cada día —fase, actividades y recursos— incluy
 
 Todos los días deben incluir:
 
-- 11:35: Cuestionamiento sobre la actividad del proyecto realizada ese día.
+- 11:35: Cuestionamiento sobre la actividad de la modalidad de trabajo realizada ese día.
 - 11:45: Lectura del libro de Literatura seleccionado y, después, lectura del Libro Casero 1, Libro Casero 2 y el abecedario correspondiente.
 - 12:00: Despedida y entrega de alumnos.
 
@@ -254,79 +254,79 @@ Horario del lunes:
 - 9:15: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2.
 - 9:20: Realizar Gateo y Arrastre durante 5 minutos de gateo y 5 minutos de arrastre.
 - 9:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 1.
-- 9:35: Realizar las actividades de la planeación del proyecto, es decir, las actividades que aparecen en la sección superior de esta misma página.
+- 9:35: Realizar las actividades de la planeación de la modalidad de trabajo, es decir, las actividades que aparecen en la sección superior de esta misma página.
 - 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2.
 - 10:35: Lavado de manos.
 - 10:40: Refrigerio.
 - 11:00: Recreo.
 - 11:30: Lavado de manos.
-- 11:35: Cuestionamiento sobre la actividad del proyecto realizada ese día.
+- 11:35: Cuestionamiento sobre la actividad de la modalidad de trabajo realizada ese día.
 - 11:45: Leer el libro de Literatura seleccionado. Después, hacer la lectura del Libro Casero 1, Libro Casero 2 y el abecedario en minúscula, en orden.
 - 12:00: Despedida y entrega de alumnos.
 - Libro de Literatura seleccionado: ${literatureBookSpace}
 
 Horario del martes:
 
-- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2. Realizar el repaso de las lecturas anteriores de Palabras Base, Grupo 1 y Grupo 2.
+- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2.
 - 9:15: Realizar Gateo y Arrastre durante 5 minutos de gateo y 5 minutos de arrastre.
 - 9:25: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 1.
-- 9:30: Realizar las actividades de la planeación del proyecto, es decir, las actividades que aparecen en la sección superior de esta misma página.
-- 10:20: Realizar Educación Física.
-- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2. Realizar el repaso de las lecturas anteriores del Grupo 1, Grupo 2, Libro Casero 1 y Libro Casero 2.
+- 9:30: Realizar las actividades de la planeación de la modalidad de trabajo, es decir, las actividades que aparecen en la sección superior de esta misma página.
+- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2.
 - 10:35: Lavado de manos.
 - 10:40: Refrigerio.
 - 11:00: Recreo.
 - 11:30: Lavado de manos.
-- 11:35: Cuestionamiento sobre la actividad del proyecto realizada ese día.
+- 11:35: Cuestionamiento sobre la actividad de la modalidad de trabajo realizada ese día.
 - 11:45: Hacer la lectura del libro de Literatura seleccionado, Libro Casero 1, Libro Casero 2 y el abecedario en mayúscula, en orden.
 - 12:00: Despedida y entrega de alumnos.
 - Libro de Literatura seleccionado: ${literatureBookSpace}
 
 Horario del miércoles:
 
-- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2. Realizar el repaso de las lecturas anteriores de Palabras Base, Grupo 1 y Grupo 2.
+- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2.
 - 9:15: Realizar Gateo y Arrastre durante 5 minutos de gateo y 5 minutos de arrastre.
 - 9:25: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 1.
-- De 9:30 a 10:30: Realizar las actividades de la planeación del proyecto, es decir, las actividades que aparecen en la sección superior de esta misma página. Este día no se realiza Educación Física.
-- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2. Realizar el repaso de las lecturas anteriores del Grupo 1, Grupo 2, Libro Casero 1 y Libro Casero 2.
+- De 9:30 a 10:30: Realizar las actividades de la planeación del proyecto, es decir, las actividades que aparecen en la sección superior de esta misma página.
+- 10:20: Realizar la actividad de Escritura Temprana 1.
+- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2.
 - 10:35: Lavado de manos.
 - 10:40: Refrigerio.
 - 11:00: Recreo.
 - 11:30: Lavado de manos.
-- 11:35: Cuestionamiento sobre la actividad del proyecto realizada ese día.
+- 11:35: Cuestionamiento sobre la actividad de la modalidad de trabajo realizada ese día.
 - 11:45: Hacer la lectura del libro de Literatura seleccionado, Libro Casero 1, Libro Casero 2 y el abecedario en minúscula y en desorden.
 - 12:00: Despedida y entrega de alumnos.
 - Libro de Literatura seleccionado: ${literatureBookSpace}
 
 Horario del jueves:
 
-- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2. Realizar el repaso de las lecturas anteriores de Palabras Base, Grupo 1 y Grupo 2.
+- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2.
 - 9:15: Realizar Gateo y Arrastre durante 5 minutos de gateo y 5 minutos de arrastre.
 - 9:25: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 1.
-- 9:30: Realizar las actividades de la planeación del proyecto, es decir, las actividades que aparecen en la sección superior de esta misma página.
-- 10:20: Realizar Educación Física.
-- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2. Realizar el repaso de las lecturas anteriores del Grupo 1, Grupo 2, Libro Casero 1 y Libro Casero 2.
+- 9:30: Realizar las actividades de la planeación de la modalidad de trabajo, es decir, las actividades que aparecen en la sección superior de esta misma página.
+- 10:20: Realizar actividad de Escritura Temprana 2
+- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2.
 - 10:35: Lavado de manos.
 - 10:40: Refrigerio.
 - 11:00: Recreo.
 - 11:30: Lavado de manos.
-- 11:35: Cuestionamiento sobre la actividad del proyecto realizada ese día.
+- 11:35: Cuestionamiento sobre la actividad de la modalidad de trabajo realizada ese día.
 - 11:45: Hacer la lectura del libro de Literatura seleccionado, Libro Casero 1, Libro Casero 2 y el abecedario en mayúscula y en desorden.
 - 12:00: Despedida y entrega de alumnos.
 - Libro de Literatura seleccionado: ${literatureBookSpace}
 
 Horario del viernes:
 
-- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2. Realizar el repaso de las lecturas anteriores de Palabras Base, Grupo 1 y Grupo 2.
-- 9:15: No realizar Gateo y Arrastre. En su lugar, realizar las actividades semanales de escritura temprana.
+- 9:05: Hacer la lectura de Palabras Base, Grupo 1 y Grupo 2.
+- 9:15: No realizar Gateo y Arrastre. En su lugar, realizar las actividades semanales de Escritura Temprana 3
 - 9:25: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 1.
 - De 9:30 a 10:30: Realizar las actividades de la planeación del proyecto, es decir, las actividades que aparecen en la sección superior de esta misma página.
-- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2. Realizar el repaso de las lecturas anteriores del Grupo 1, Grupo 2, Libro Casero 1 y Libro Casero 2.
+- 10:30: Hacer la lectura del Grupo 1, Grupo 2 y Libro Casero 2.
 - 10:35: Lavado de manos.
 - 10:40: Refrigerio.
 - 11:00: Recreo.
 - 11:30: Lavado de manos.
-- 11:35: Cuestionamiento sobre la actividad del proyecto realizada ese día.
+- 11:35: Cuestionamiento sobre la actividad de la modalidad de trabajo realizada ese día.
 - 11:45: Hacer la lectura del libro de Literatura seleccionado, Libro Casero 1, Libro Casero 2 y el abecedario en minúscula y en desorden.
 - 12:00: Despedida y entrega de alumnos.
 - Libro de Literatura seleccionado: ${literatureBookSpace}
