@@ -230,7 +230,7 @@ function buildMethodPhiladelphiaBlock() {
 
   return `
 
-Debajo de la información de cada día —fase, actividades y recursos— incluye una sección titulada “Actividades del Método Filadelfia”. Utiliza el horario correspondiente al día de la semana. Escribe todos los nombres completos y no utilices abreviaturas. Conserva las actividades de la planeación del proyecto en el horario indicado y aclara que corresponden a las actividades de la sección superior de esta misma página.
+Debajo de la información de cada día —fase, actividades y recursos— incluye una sección titulada “Actividades del Método Filadelfia”. Utiliza el horario correspondiente al día de la semana. Escribe todos los nombres completos y no utilices abreviaturas. Conserva las actividades de la planeación del proyecto en el horario indicado. Cuando el horario se refiera a las actividades de la sección superior de la página, se trata de las actividades que aparecen arriba dentro del bloque de ese mismo día.
 
 Todos los días deben incluir:
 
@@ -360,9 +360,11 @@ ${buildTraitBlock()}
 \t- Cambia las menciones de "la unidad" por "el proyecto" (si aparece).
 \t- No incluyas términos en inglés ni anglicismos.
 \t- Devuélveme el archivo .docx con todos los días mencionados anteriormente, tómate el tiempo necesario, no importa que te tardes mucho.
-\t- La primera página debe ser la portada, igual pero con los datos actualizados (para ello, busca información en internet si es necesario, tiene que ser de acuerdo a la Nueva Escuela Mexicana).
-\t- Después de la portada, coloca cada día en una página independiente.
-\t- El nombre, la justificación de la metodología, problemática (menciona el grupo de ${groupName}), tiempo (basándote en los días, expresado en semanas) y propósito tú invéntalos basándote en toda la información siguiente:
+\t- Dedica la primera hoja completa a la portada. Conserva el formato del proyecto de referencia: coloca el nombre del jardín de niños en el encabezado, seguido de “PROYECTO DE [MES] [AÑO]” y el título del proyecto nuevo.
+\t- Debajo del título, incluye una tabla de dos columnas (campo y valor) con este orden: Escuela, Localidad, Docente, Grado y grupo, Ciclo escolar, Periodo, Tiempo, Modalidad, Campo formativo, Eje articulador, Contenido, Proceso de Desarrollo de Aprendizaje, Perfil de egreso y Clave de Centro de Trabajo. Conserva los datos institucionales del proyecto de referencia y actualiza los datos del proyecto nuevo. En “Grado y grupo” coloca ${groupName}, en “Modalidad” coloca ${valueOr("newMethodology", "[MODALIDAD DE TRABAJO EN PREESCOLAR NUEVA]")} y en “Clave de Centro de Trabajo” escribe 10EJN0062Z.
+\t- Debajo de la tabla, incluye “Situación”, “Propósito” y “Justificación de la modalidad”, en ese orden. Cierra la portada con “Orden del proyecto” y la lista numerada de los rasgos de la modalidad nueva, con una descripción breve de cada uno.
+\t- Configura el documento en tamaño carta (21.59 × 27.94 cm), en orientación vertical. Después de la portada, coloca dos días consecutivos por hoja, uno arriba del otro. Deja al menos 1 cm libre en los cuatro bordes de la hoja y una franja en blanco entre ambos bloques para recortarlos y pegarlos en la libreta. Mantén cada día completo dentro de su bloque, con texto legible. Si queda un día sin pareja, colócalo solo en la última hoja de actividades.
+\t- Redacta el título, la situación (menciona el grupo de ${groupName}), el propósito y la justificación de la modalidad con base en las actividades y los datos siguientes, de acuerdo con la Nueva Escuela Mexicana. Para “Tiempo”, calcula la duración en semanas a partir del periodo indicado.
 \t\t- El campo formativo es: ${valueOr("formativeField", "[INSERTAR CAMPO FORMATIVO]")}
 \t\t- El contenido es: ${valueOr("content", "[INSERTAR CONTENIDO]")}
 \t\t- El Proceso de Desarrollo de Aprendizaje (PDA) es: ${valueOr("pda", "[INSERTAR PDA]")}
