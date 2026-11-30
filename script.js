@@ -28,7 +28,6 @@ const fieldIds = [
   "exploreBookActivity",
   "playBookDate",
   "playBookSheet",
-  "playBookActivity",
   "orderTrait",
   "traitSingular",
   "traitPlural",
@@ -225,11 +224,10 @@ function buildSpecialDatesBlock() {
   return `. Para las fechas especiales, toma en cuenta lo siguiente:\n${asBullets(lines)}\nDesarrolla actividades relacionadas con cada temática.`;
 }
 
-function buildBookActivity(book, date, activity, referenceLabel, reference) {
-  if (!date || !activity) return "";
+function buildBookActivity(book, date, details) {
+  if (!date || !details) return "";
 
-  const bookReference = reference ? ` (${referenceLabel}: ${reference})` : "";
-  return `\n- Agrega una sola vez, exclusivamente en la fecha ${date} (año-mes-día), dentro de las Actividades de ese día, junto con las demás actividades de la planeación: “${book}”${bookReference}. Actividad: ${activity}`;
+  return `\n- Agrega una sola vez, exclusivamente en la fecha ${date} (año-mes-día), dentro de las Actividades de ese día, junto con las demás actividades de la planeación: “${book}”. ${details}`;
 }
 
 function buildAssessmentBlock(assessmentType) {
@@ -352,19 +350,21 @@ function buildPrompt() {
   const students = linesFrom(getValue("students"));
   const assessmentType = valueOr("assessmentType", "[ELEGIR RÚBRICA O LISTA DE COTEJO]");
   const groupName = valueOr("groupName", "[GRUPO]");
+  const exploreActivity = getValue("exploreBookActivity");
+  const explorePages = getValue("exploreBookPages");
+  const exploreDetails = explorePages
+    ? `Páginas o rangos de páginas: ${explorePages}. Actividad: ${exploreActivity}`
+    : `Actividad: ${exploreActivity}`;
   const exploreBookActivity = buildBookActivity(
     "Explorar e imaginar con mi libro de preescolar",
     getValue("exploreBookDate"),
-    getValue("exploreBookActivity"),
-    "páginas o rangos de páginas",
-    getValue("exploreBookPages"),
+    exploreActivity ? exploreDetails : "",
   );
+  const playSheet = getValue("playBookSheet");
   const playBookActivity = buildBookActivity(
     "Jugar e imaginar con mi material manipulable de preescolar",
     getValue("playBookDate"),
-    getValue("playBookActivity"),
-    "título de la lámina",
-    getValue("playBookSheet"),
+    playSheet ? `Realiza la actividad correspondiente a la lámina “${playSheet}”.` : "",
   );
 
   return `Este archivo (${valueOr("lastFileName", "[NOMBRE DEL ARCHIVO DEL ÚLTIMO PROYECTO].docx")}) es el proyecto que utilicé para el mes de ${valueOr("previousMonth", "[MES]")} 2026, quiero que tomes todos los elementos a manera de formato para desarrollar ahora el proyecto de ${valueOr("newMonth", "[MES]")} 2026 (me puedes regresar el documento en Word). Ese proyecto está hecho para la ${valueOr("previousMethodology", "[METODOLOGÍA DEL PROYECTO ANTERIOR]")}, pero ahora quiero utilizar la metodología de ${valueOr("newMethodology", "[METODOLOGÍA NUEVA A USAR EN ESTE PROYECTO]")}. Los documentos adjuntos:
