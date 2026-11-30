@@ -142,6 +142,39 @@
               placeholder="10 de mayo: Dia de las madres&#10;15 de mayo: Dia del maestro"
             ></textarea>
           </label>
+
+          <h3>Explorar e imaginar con mi libro de preescolar</h3>
+          <div class="field-grid two">
+            <label class="field">
+              <span>Fecha de la actividad de Explorar e imaginar</span>
+              <input id="exploreBookDate" name="exploreBookDate" type="date" />
+            </label>
+            <label class="field">
+              <span>Páginas o rangos de páginas</span>
+              <input id="exploreBookPages" name="exploreBookPages" type="text" placeholder="12–15, 19–21" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Actividad de Explorar e imaginar</span>
+            <textarea id="exploreBookActivity" name="exploreBookActivity" rows="2"></textarea>
+          </label>
+
+          <h3>Jugar e imaginar con mi material manipulable de preescolar</h3>
+          <div class="field-grid two">
+            <label class="field">
+              <span>Fecha de la actividad de Jugar e imaginar</span>
+              <input id="playBookDate" name="playBookDate" type="date" />
+            </label>
+            <label class="field">
+              <span>Título de la lámina</span>
+              <input id="playBookSheet" name="playBookSheet" type="text" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Actividad de Jugar e imaginar</span>
+            <textarea id="playBookActivity" name="playBookActivity" rows="2"></textarea>
+          </label>
+          <p>Para incluir una actividad en el prompt, indica su fecha y descripción.</p>
         </section>
 
         <section class="form-section" aria-labelledby="orden-title">
@@ -315,6 +348,6 @@
       </aside>
     </main>
 
-    <script src="script.js?v=margen-una-pulgada"></script>
+    <script src="script.js?v=actividades-libros"></script>
   </body>
 </html>

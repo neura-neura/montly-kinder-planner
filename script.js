@@ -23,6 +23,12 @@ const fieldIds = [
   "dateRange",
   "groupName",
   "specialDates",
+  "exploreBookDate",
+  "exploreBookPages",
+  "exploreBookActivity",
+  "playBookDate",
+  "playBookSheet",
+  "playBookActivity",
   "orderTrait",
   "traitSingular",
   "traitPlural",
@@ -219,6 +225,13 @@ function buildSpecialDatesBlock() {
   return `. Para las fechas especiales, toma en cuenta lo siguiente:\n${asBullets(lines)}\nDesarrolla actividades relacionadas con cada temática.`;
 }
 
+function buildBookActivity(book, date, activity, referenceLabel, reference) {
+  if (!date || !activity) return "";
+
+  const bookReference = reference ? ` (${referenceLabel}: ${reference})` : "";
+  return `\n- Agrega una sola vez, exclusivamente en la fecha ${date} (año-mes-día), dentro de las Actividades de ese día, junto con las demás actividades de la planeación: “${book}”${bookReference}. Actividad: ${activity}`;
+}
+
 function buildAssessmentBlock(assessmentType) {
   const rubricDocument = valueOr("rubricDocument", "[NOMBRE DEL DOCUMENTO DE LA RÚBRICA]");
 
@@ -339,6 +352,20 @@ function buildPrompt() {
   const students = linesFrom(getValue("students"));
   const assessmentType = valueOr("assessmentType", "[ELEGIR RÚBRICA O LISTA DE COTEJO]");
   const groupName = valueOr("groupName", "[GRUPO]");
+  const exploreBookActivity = buildBookActivity(
+    "Explorar e imaginar con mi libro de preescolar",
+    getValue("exploreBookDate"),
+    getValue("exploreBookActivity"),
+    "páginas o rangos de páginas",
+    getValue("exploreBookPages"),
+  );
+  const playBookActivity = buildBookActivity(
+    "Jugar e imaginar con mi material manipulable de preescolar",
+    getValue("playBookDate"),
+    getValue("playBookActivity"),
+    "título de la lámina",
+    getValue("playBookSheet"),
+  );
 
   return `Este archivo (${valueOr("lastFileName", "[NOMBRE DEL ARCHIVO DEL ÚLTIMO PROYECTO].docx")}) es el proyecto que utilicé para el mes de ${valueOr("previousMonth", "[MES]")} 2026, quiero que tomes todos los elementos a manera de formato para desarrollar ahora el proyecto de ${valueOr("newMonth", "[MES]")} 2026 (me puedes regresar el documento en Word). Ese proyecto está hecho para la ${valueOr("previousMethodology", "[METODOLOGÍA DEL PROYECTO ANTERIOR]")}, pero ahora quiero utilizar la metodología de ${valueOr("newMethodology", "[METODOLOGÍA NUEVA A USAR EN ESTE PROYECTO]")}. Los documentos adjuntos:
 ${asBullets(docs, "[LISTA DE DOCUMENTOS CON ACTIVIDADES]")}
@@ -348,7 +375,7 @@ Quiero que tomes las actividades de los documentos antes mencionados y las orden
 ${buildTraitBlock()}
 - Día: ejemplo: Lunes, 13 de abril de 2026, pero con todos los días que te dije.
 - Actividades: En el documento ya vienen, vienen por inicio, desarrollo y cierre, tú les vas a quitar esa separación y me vas a dar las actividades de cada día separadas por viñetas.
-- Recursos: la lista de recursos necesarios para realizar la totalidad de actividades de cada día (también viene en el documento adjunto).
+- Recursos: la lista de recursos necesarios para realizar la totalidad de actividades de cada día (también viene en el documento adjunto).${exploreBookActivity}${playBookActivity}
 - Notas a tomar en cuenta:
 \t- No repitas las actividades, cada día es único y las actividades ya vienen en los documentos adjuntos, TÓMALAS DE AHÍ.
 \t- Las fases tienen que abarcar todo el rango de fechas, por lo que no debes usar todas las fases en una semana, sino distribuirlas adecuadamente, por lo que cierto rango de días tendrá la misma fase, y eso está bien.
@@ -356,13 +383,13 @@ ${buildTraitBlock()}
 \t- No incluyas enlaces de YouTube ni de ninguna página.
 \t- En lugar de ficha de trabajo, que diga hoja de trabajo (si se menciona).
 \t- Borra los autores (por ejemplo autores de cuentos), solo deja el título.
-\t- Borra cualquier mención del libro jugar e imaginar.
+\t- Incluye las actividades de “Explorar e imaginar con mi libro de preescolar” y “Jugar e imaginar con mi material manipulable de preescolar” solo cuando estén indicadas arriba, cada una únicamente en la fecha asignada.
 \t- Cambia las menciones de "la unidad" por "el proyecto" (si aparece).
 \t- No incluyas términos en inglés ni anglicismos.
 \t- Devuélveme el archivo .docx con todos los días mencionados anteriormente, tómate el tiempo necesario, no importa que te tardes mucho.
 \t- Dedica la primera hoja completa a la portada. Conserva el formato del proyecto de referencia: coloca el nombre del jardín de niños en el encabezado, seguido de “PROYECTO DE [MES] [AÑO]” y el título del proyecto nuevo.
 \t- Debajo del título, incluye una tabla de dos columnas (campo y valor) con este orden: Escuela, Localidad, Docente, Grado y grupo, Ciclo escolar, Periodo, Tiempo, Modalidad, Campo formativo, Eje articulador, Contenido, Proceso de Desarrollo de Aprendizaje, Perfil de egreso y Clave de Centro de Trabajo. Conserva los datos institucionales del proyecto de referencia y actualiza los datos del proyecto nuevo. En “Grado y grupo” coloca ${groupName}, en “Modalidad” coloca ${valueOr("newMethodology", "[MODALIDAD DE TRABAJO EN PREESCOLAR NUEVA]")} y en “Clave de Centro de Trabajo” escribe 10EJN0062Z.
-\t- Debajo de la tabla, incluye “Situación”, “Propósito” y “Justificación de la modalidad”, en ese orden. Cierra la portada con “Orden del proyecto” y la lista numerada de los rasgos de la modalidad nueva, con una descripción breve de cada uno.
+\t- Debajo de la tabla, incluye “Situación”, “Propósito” y “Justificación de la modalidad”, en ese orden. Añade también en la portada la indicación de realizar en casa, una vez por semana, un reporte de lectura del libro “Múltiples Lenguajes 3”. Cierra la portada con “Orden del proyecto” y la lista numerada de los rasgos de la modalidad nueva, con una descripción breve de cada uno.
 \t- Configura el documento en tamaño carta (21.59 × 27.94 cm), en orientación vertical, con márgenes de 1 pulgada (2.54 cm) en los cuatro bordes de cada hoja. Después de la portada, coloca dos días consecutivos por hoja, uno arriba del otro. Deja una franja en blanco entre ambos bloques para recortarlos y pegarlos en la libreta. Mantén cada día completo dentro de su bloque, con texto legible. Si queda un día sin pareja, colócalo solo en la última hoja de actividades.
 \t- Redacta el título, la situación (menciona el grupo de ${groupName}), el propósito y la justificación de la modalidad con base en las actividades y los datos siguientes, de acuerdo con la Nueva Escuela Mexicana. Para “Tiempo”, calcula la duración en semanas a partir del periodo indicado.
 \t\t- El campo formativo es: ${valueOr("formativeField", "[INSERTAR CAMPO FORMATIVO]")}
